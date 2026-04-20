@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABM e GBM Simulation</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f4f6f8;
+      color: #1f2937;
+    }
+
+    h1, h2 {
+      color: #1f5a92;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .info-box {
+      background: #eef3f8;
+      border-left: 5px solid #1f5a92;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 25px 0;
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #dbe4ee;
+    }
+
+    .control-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .control-group span {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: bold;
+      color: #1f5a92;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    button {
+      background: #1f5a92;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #17466f;
+    }
+
+    .chart-box {
+      margin-top: 30px;
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+
+    .formula {
+      background: #f3f4f6;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-family: "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Week 5 - Application</h1>
+    <h2>Arithmetic Brownian Motion and Geometric Brownian Motion</h2>
+
+    <p>
+      In questa applicazione completiamo il lavoro precedente aggiungendo la generazione del
+      <strong>Geometric Brownian Motion (GBM)</strong>, costruito a partire da un
+      <strong>Arithmetic Brownian Motion (ABM)</strong>.
+    </p>
+
+    <div class="info-box">
+      <strong>ABM:</strong>
+      <div class="formula">X(t) = X(0) + μt + σW(t)</div>
+
+      <strong>GBM:</strong>
+      <div class="formula">S(t) = S(0) · exp((μ - 0.5σ²)t + σW(t))</div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="nSlider">Number of steps n</label>
+        <input type="range" id="nSlider" min="50" max="2000" value="300" step="50">
+        <span id="nValue">300</span>
+      </div>
+
+      <div class="control-group">
+        <label for="tSlider">Time horizon T</label>
+        <input type="range" id="tSlider" min="1" max="10" value="1" step="1">
+        <span id="tValue">1</span>
+      </div>
+
+      <div class="control-group">
+        <label for="muSlider">Drift μ</label>
+        <input type="range" id="muSlider" min="-1" max="1" value="0.1" step="0.01">
+        <span id="muValue">0.10</span>
+      </div>
+
+      <div class="control-group">
+        <label for="sigmaSlider">Volatility σ</label>
+        <input type="range" id="sigmaSlider" min="0.1" max="2" value="0.3" step="0.01">
+        <span id="sigmaValue">0.30</span>
+      </div>
+
+      <div class="control-group">
+        <label for="s0Slider">Initial value S₀</label>
+        <input type="range" id="s0Slider" min="10" max="500" value="100" step="10">
+        <span id="s0Value">100</span>
+      </div>
+
+      <div class="control-group">
+        <label for="x0Slider">Initial value X₀ (ABM)</label>
+        <input type="range" id="x0Slider" min="-100" max="100" value="0" step="1">
+        <span id="x0Value">0</span>
+      </div>
+    </div>
+
+    <button onclick="generaSimulazione()">Generate Simulation</button>
+
+    <div class="chart-box">
+      <canvas id="abmChart" height="120"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="gbmChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
